@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BudgetWise - Personal Finance Manager</title>
+    <meta name="description" content="A clean, modern personal finance manager to track income, expenses, and savings goals.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-wallet"></i>
+                <h1>BudgetWise</h1>
+            </div>
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="overview">
+                <div class="card glass-effect total-balance">
+                    <h3>Total Balance</h3>
+                    <h2 id="balance-amount">$0.00</h2>
+                </div>
+                <div class="card glass-effect income">
+                    <div class="card-header">
+                        <h3>Income</h3>
+                        <i class="fas fa-arrow-up icon-green"></i>
+                    </div>
+                    <h2 id="income-amount">$0.00</h2>
+                </div>
+                <div class="card glass-effect expenses">
+                    <div class="card-header">
+                        <h3>Expenses</h3>
+                        <i class="fas fa-arrow-down icon-red"></i>
+                    </div>
+                    <h2 id="expenses-amount">$0.00</h2>
+                </div>
+            </section>
+
+            <div class="main-content">
+                <section class="charts-section glass-effect">
+                    <div class="section-header">
+                        <h2>Spending Overview</h2>
+                        <select id="chart-period">
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="transactions-section glass-effect">
+                    <div class="section-header">
+                        <h2>Recent Transactions</h2>
+                        <button id="add-transaction-btn" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add New
+                        </button>
+                    </div>
+                    <ul id="transactions-list" class="transactions-list">
+                        <!-- Transactions will be rendered here dynamically -->
+                    </ul>
+                </section>
+            </div>
+        </main>
+
+        <!-- Add Transaction Modal -->
+        <div id="transaction-modal" class="modal hidden">
+            <div class="modal-content glass-effect">
+                <div class="modal-header">
+                    <h2>Add Transaction</h2>
+                    <button id="close-modal" class="btn-icon"><i class="fas fa-times"></i></button>
+                </div>
+                <form id="transaction-form">
+                    <div class="form-group">
+                        <label for="text">Description</label>
+                        <input type="text" id="text" placeholder="e.g. Salary, Groceries" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                        <small>Use negative numbers for expenses (e.g. -50)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="Salary">Salary</option>
+                            <option value="Food">Food</option>
+                            <option value="Housing">Housing</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Add Transaction</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>
